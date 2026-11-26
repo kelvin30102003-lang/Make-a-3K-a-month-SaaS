@@ -1,0 +1,1 @@
+-- Add local Supabase seed data here.
