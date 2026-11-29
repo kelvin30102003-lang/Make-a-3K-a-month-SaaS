@@ -1,1 +1,1 @@
-export const APP_NAME = "NexGenCloud";
+export const APP_NAME = "Supacraft";

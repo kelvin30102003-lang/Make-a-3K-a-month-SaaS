@@ -1,5 +1,26 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from "next/server";
 
-export async function GET() {
-  return NextResponse.redirect(new URL('/dashboard', process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'));
+import { createClient } from "@/utils/supabase/server";
+
+function safeReturnPath(value: string | null) {
+  if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
+    return "/";
+  }
+  return value;
+}
+
+export async function GET(request: NextRequest) {
+  const code = request.nextUrl.searchParams.get("code");
+  const destination = safeReturnPath(request.nextUrl.searchParams.get("next"));
+
+  if (code) {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+
+    if (!error) {
+      return NextResponse.redirect(new URL(destination, request.url));
+    }
+  }
+
+  return NextResponse.redirect(new URL("/login?message=confirmation-failed", request.url));
 }

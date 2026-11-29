@@ -1,1 +1,12 @@
-export default function Page() { return <main className="mx-auto max-w-5xl p-8"><h1 className="text-3xl font-semibold">Login</h1></main>; }
+import type { Metadata } from "next";
+
+import AuthForm from "../auth-form";
+
+export const metadata: Metadata = {
+  title: "Sign in | Supacraft",
+  description: "Sign in to your Supacraft account.",
+};
+
+export default function LoginPage() {
+  return <AuthForm mode="login" />;
+}
