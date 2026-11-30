@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { CompanyTeamMembers } from "@/components/company-live-content";
 
 export const metadata: Metadata = {
   title: "Our Team | Supacraft",
@@ -59,39 +60,7 @@ export default function TeamPage() {
               </div>
               <p className="max-w-md font-body text-body-md leading-relaxed text-on-surface-variant">We&apos;re currently a founder-led company, building the foundations for the team we hope to grow.</p>
             </div>
-            <div className="grid items-start gap-gutter-md sm:grid-cols-2 lg:grid-cols-4">
-              <article className="group max-w-xs overflow-hidden rounded-md border border-outline-variant bg-surface-container transition-colors hover:border-primary/50">
-                <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#24202e]">
-                  <div aria-hidden="true" className="absolute -left-8 top-3 size-40 rounded-full border border-primary/15 transition-transform duration-500 group-hover:scale-110" />
-                  <div aria-hidden="true" className="absolute -right-8 top-8 size-44 rounded-full border border-primary/15 transition-transform duration-500 group-hover:scale-110" />
-                  <div aria-hidden="true" className="absolute bottom-0 left-1/2 h-[62%] w-[70%] -translate-x-1/2 rounded-t-[48%] border border-primary/20 bg-gradient-to-b from-primary/15 to-transparent" />
-                  <div aria-hidden="true" className="absolute bottom-[38%] left-1/2 size-16 -translate-x-1/2 rounded-full border border-primary/25 bg-primary/10" />
-                  <span className="absolute bottom-gutter-md left-gutter-md rounded-full border border-white/10 bg-[#14121b]/60 px-gutter-sm py-1 font-label text-label-sm text-white/80 backdrop-blur">Portrait placeholder</span>
-                </div>
-                <div className="p-gutter-md">
-                  <h3 className="font-title text-title-lg">Supacraft&apos;s founder</h3>
-                  <p className="mt-1 font-label text-label-sm text-primary">Founder</p>
-                  <p className="mt-gutter-md font-body text-body-md leading-relaxed text-on-surface-variant">Leading the work to make useful technology and digital products more approachable for businesses.</p>
-                  <p className="mt-gutter-md border-t border-outline-variant pt-gutter-sm font-label text-label-sm text-outline">Name, personal introduction, and social links to be added.</p>
-                </div>
-              </article>
-
-              <article className="group flex max-w-xs flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-container transition-colors hover:border-primary/50">
-                <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#1d202a]">
-                  <div aria-hidden="true" className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(201,190,255,.28) 1px, transparent 0)", backgroundSize: "22px 22px" }} />
-                  <div aria-hidden="true" className="relative flex size-20 items-center justify-center rounded-full border border-dashed border-primary/40 text-primary/80 transition-transform duration-500 group-hover:rotate-90">
-                    <span className="font-body text-4xl font-light">+</span>
-                  </div>
-                  <span className="absolute bottom-gutter-md left-gutter-md rounded-full border border-white/10 bg-[#14121b]/60 px-gutter-sm py-1 font-label text-label-sm text-white/80 backdrop-blur">An open seat</span>
-                </div>
-                <div className="flex flex-1 flex-col items-start p-gutter-md">
-                  <h3 className="font-title text-title-lg">Could be you.</h3>
-                  <p className="mt-1 font-label text-label-sm text-primary">Future collaborator</p>
-                  <p className="mt-gutter-md flex-1 font-body text-body-md leading-relaxed text-on-surface-variant">We&apos;re always glad to meet thoughtful developers, designers, and creative people who care about building useful things.</p>
-                  <Link href="/careers" className="mt-gutter-lg inline-flex min-h-10 items-center gap-gutter-sm font-label text-label-lg text-primary transition-colors hover:text-on-surface">Explore careers <span aria-hidden="true">↗</span></Link>
-                </div>
-              </article>
-            </div>
+            <div className="grid items-start gap-gutter-md sm:grid-cols-2 lg:grid-cols-4"><CompanyTeamMembers /></div>
           </div>
         </section>
 

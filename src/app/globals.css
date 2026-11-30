@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+.site-loading-screen { display: grid; min-height: 100dvh; place-items: center; background: #14121b; color: #c9c4d7; animation: site-loading-reveal 140ms ease 180ms both; }
+.site-loading-indicator { display: inline-flex; align-items: center; gap: 10px; color: #938ea0; font: 500 12px/1.4 var(--font-instrument-sans), Arial, sans-serif; }
+.site-spinner { width: 20px; height: 20px; flex: 0 0 20px; border: 2px solid rgb(201 190 255 / 22%); border-top-color: #c9beff; border-radius: 50%; animation: site-spinner-rotate 700ms linear infinite; }
+.site-loading-screen .site-loading-indicator { flex-direction: column; gap: 14px; font-size: 12px; letter-spacing: .04em; }
+.site-loading-screen .site-spinner { width: 42px; height: 42px; flex-basis: 42px; border-width: 3px; }
+@keyframes site-spinner-rotate { to { transform: rotate(360deg); } }
+@keyframes site-loading-reveal { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .site-spinner { animation: none; border-top-color: #c9beff; } .site-loading-screen { animation: none; } }
+
 @theme inline {
   --color-primary: #c9beff;
   --color-on-primary: #30009b;
@@ -170,6 +179,21 @@ button {
   padding: 0;
   list-style: none;
 }
+.mission-empty-state { padding: 28px; border: 1px dashed #494456; border-radius: 8px; color: #aaa5b8; text-align: center; font-size: 13px; }
+.mission-tree-skeleton { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.mission-tree-skeleton li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 16px; min-height: 128px; }
+.mission-tree-skeleton li > span { width: 36px; height: 36px; border: 1px solid #312e3d; border-radius: 50%; background: #201e28; animation: dashboard-pulse 1.5s ease-in-out infinite alternate; }
+.mission-tree-skeleton li > div { display: grid; gap: 12px; max-width: 440px; padding: 22px; border: 1px solid #312e3d; border-radius: 8px; background: #1c1a23; }
+.mission-tree-skeleton i,.mission-tree-skeleton b,.mission-tree-skeleton em { display: block; height: 10px; border-radius: 6px; background: #302d3a; animation: dashboard-pulse 1.5s ease-in-out infinite alternate; }
+.mission-tree-skeleton i { width: 30%; height: 8px; }.mission-tree-skeleton b { width: 70%; height: 22px; }.mission-tree-skeleton em { width: 90%; height: 7px; }.mission-tree-skeleton em:last-child { width: 56%; }
+.company-member-skeleton { max-width: 320px; overflow: hidden; border: 1px solid #312e3d; border-radius: 8px; background: #201e28; }
+.company-member-skeleton > div { aspect-ratio: 4 / 3; background: #2b2932; animation: dashboard-pulse 1.5s ease-in-out infinite alternate; }
+.company-member-skeleton > span,.company-job-skeleton > span { display: block; height: 10px; margin: 14px 16px; border-radius: 6px; background: #302d3a; animation: dashboard-pulse 1.5s ease-in-out infinite alternate; }
+.company-member-skeleton > span:nth-child(2) { width: 55%; height: 16px; }.company-member-skeleton > span:nth-child(3) { width: 38%; }.company-member-skeleton > span:nth-child(4) { width: 72%; margin-bottom: 20px; }
+.company-job-skeleton { min-height: 220px; padding: 22px; border: 1px solid #312e3d; border-radius: 8px; background: #201e28; }
+.company-job-skeleton > span:first-child { width: 36%; }.company-job-skeleton > span:nth-child(2) { width: 68%; height: 20px; margin-top: 22px; }.company-job-skeleton > span:nth-child(3) { width: 92%; }.company-job-skeleton > span:nth-child(4) { width: 62%; margin-top: 26px; }
+@media (min-width: 768px) { .mission-tree-skeleton { gap: 28px; }.mission-tree-skeleton li { grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr); min-height: 150px; }.mission-tree-skeleton li:nth-child(odd) > div { grid-column: 1; justify-self: end; text-align: right; }.mission-tree-skeleton li:nth-child(even) > div { grid-column: 3; }.mission-tree-skeleton li > span { grid-column: 2; grid-row: 1; justify-self: center; } }
+@media (prefers-reduced-motion: reduce) { .company-member-skeleton > div,.company-member-skeleton > span,.company-job-skeleton > span,.mission-tree-skeleton li > span,.mission-tree-skeleton i,.mission-tree-skeleton b,.mission-tree-skeleton em { animation: none; } }
 
 .mission-spine {
   position: absolute;
@@ -1528,6 +1552,13 @@ button {
 .dashboard-skeleton-heading { width: min(420px, 70%); height: 32px; margin-bottom: 2px; }
 .dashboard-skeleton-stat { height: 116px; border: 1px solid var(--dash-border); }
 .dashboard-skeleton-panel { height: 260px; border: 1px solid var(--dash-border); }
+.dashboard-skeleton-toolbar { height: 52px; }
+.dashboard-skeleton-table { min-height: 380px; border: 1px solid var(--dash-border); }
+.dashboard-skeleton-actions { height: 128px; }
+.dashboard-skeleton-profile { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 24px; min-height: 240px; padding: 24px; border: 1px solid var(--dash-border); }
+.dashboard-skeleton-profile > span { width: 72px; height: 72px; border-radius: 50%; background: #272730; }
+.dashboard-skeleton-profile > div { display: grid; gap: 18px; max-width: 520px; }
+.dashboard-skeleton-profile i { height: 42px; border-radius: 6px; background: #272730; }
 @keyframes dashboard-pulse { from { opacity: 0.52; } to { opacity: 1; } }
 
 @media (max-width: 760px) {

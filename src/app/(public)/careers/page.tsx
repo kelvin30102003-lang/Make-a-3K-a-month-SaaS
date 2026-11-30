@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { CareerOpenings } from "@/components/company-live-content";
 
 export const metadata: Metadata = {
   title: "Careers | Supacraft",
@@ -55,26 +56,7 @@ export default function CareersPage() {
           </div>
         </section>
 
-        <section id="opportunities" aria-labelledby="opportunities-title" className="scroll-mt-20 border-y border-outline-variant bg-surface-dim">
-          <div className="mx-auto max-w-7xl px-page-margin py-section-lg">
-            <div className="mb-section flex flex-col gap-gutter-md sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="mb-gutter-sm font-label text-label-sm uppercase tracking-[0.16em] text-primary">Open positions</p>
-                <h2 id="opportunities-title" className="font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">Find your next opportunity.</h2>
-              </div>
-              <p className="font-label text-label-sm text-outline">Current openings</p>
-            </div>
-
-            <div className="rounded-md border border-outline-variant bg-surface-container p-gutter-xl md:p-section">
-              <span aria-hidden="true" className="mb-gutter-lg inline-flex size-12 items-center justify-center rounded-full border border-outline-variant bg-surface-container-high text-primary">
-                <svg viewBox="0 0 24 24" fill="none" className="size-6"><path d="M4 19.5h16M6 16V9.5l6-5 6 5V16M9.5 16v-4h5v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </span>
-              <h3 className="max-w-2xl font-title text-title-lg text-on-surface md:text-headline-md">We&apos;re not actively hiring right now, but we&apos;re always interested in meeting talented people.</h3>
-              <p className="mt-gutter-sm max-w-2xl font-body text-body-md leading-relaxed text-on-surface-variant">There are no open positions at the moment. If you care about thoughtful digital products and have work you&apos;re proud of, we&apos;d still like to hear from you.</p>
-              <Link href="#general-application" className="mt-gutter-lg inline-flex min-h-11 items-center rounded border border-outline-variant px-gutter-lg font-label text-label-lg text-on-surface transition-colors hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Make a general application <span className="ml-gutter-sm" aria-hidden="true">↗</span></Link>
-            </div>
-          </div>
-        </section>
+        <CareerOpenings />
 
         <section aria-labelledby="process-title" className="mx-auto max-w-7xl px-page-margin py-section-lg">
           <div className="mb-section max-w-xl">

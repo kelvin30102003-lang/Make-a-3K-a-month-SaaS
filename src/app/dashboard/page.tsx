@@ -9,7 +9,7 @@ import { createClient } from "@/utils/supabase/server";
 
 export default function DashboardOverviewPage() {
   return (
-    <Suspense fallback={<DashboardLoading />}>
+    <Suspense fallback={<DashboardLoading variant="overview" />}>
       <DashboardOverviewPageContent />
     </Suspense>
   );

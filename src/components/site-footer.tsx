@@ -7,38 +7,31 @@ export default function SiteFooter({ isLanding = true }: { isLanding?: boolean }
   return (
     <footer className="bg-surface-dim py-section">
       <div className="mx-auto max-w-7xl px-page-margin">
-        <div className="grid grid-cols-2 gap-gutter-xl border-b border-outline-variant pb-section md:grid-cols-5">
+        <div className="grid grid-cols-2 gap-gutter-xl border-b border-outline-variant pb-section sm:grid-cols-3 lg:grid-cols-4">
           <div className="flex flex-col gap-gutter-sm">
             <h2 className="font-title text-title-md text-on-surface">Platform</h2>
-            <Link href={sectionHref("canvas-builder")} className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Store Builder</Link>
+            <Link href="/register" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Store Builder</Link>
             <Link href={sectionHref("stores")} className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Ready-Made Stores</Link>
-            <Link href={sectionHref("maintenance")} className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Global Edge Deploy</Link>
+            <Link href="/developer-products" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Developer Products</Link>
           </div>
           <div className="flex flex-col gap-gutter-sm">
             <h2 className="font-title text-title-md text-on-surface">Services</h2>
-            <Link href={sectionHref("maintenance")} className="font-body text-body-md text-outline transition-colors hover:text-on-surface">24/7 Maintenance</Link>
-            <Link href={sectionHref("maintenance")} className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Daily Backups</Link>
-            <Link href="/pricing" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Custom Setup</Link>
-          </div>
-          <div className="flex flex-col gap-gutter-sm">
-            <h2 className="font-title text-title-md text-on-surface">Storefronts</h2>
-            <Link href={sectionHref("stores")} className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Apparel &amp; Fashion</Link>
-            <Link href={sectionHref("stores")} className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Home &amp; Living</Link>
-            <Link href={sectionHref("stores")} className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Digital Goods</Link>
+            <Link href="/services" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Website services</Link>
+            <Link href="/pricing" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Plans &amp; pricing</Link>
+            <Link href="/contact" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Request a custom website</Link>
           </div>
           <div className="flex flex-col gap-gutter-sm">
             <h2 className="font-title text-title-md text-on-surface">Company</h2>
-            <Link href="/pricing" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Pricing</Link>
             <Link href="/about-us" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">About Us</Link>
             <Link href="/team" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Team</Link>
             <Link href="/careers" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Careers</Link>
-            <Link href="/contact" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Contact</Link>
+            <Link href="/roadmap" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Roadmap</Link>
           </div>
           <div className="flex flex-col gap-gutter-sm">
-            <h2 className="font-title text-title-md text-on-surface">Legal</h2>
-            <Link href={sectionHref("top")} className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Privacy Policy</Link>
-            <Link href={sectionHref("top")} className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Terms of Service</Link>
-            <Link href={sectionHref("top")} className="font-body text-body-md text-outline transition-colors hover:text-on-surface">SLA Guarantee</Link>
+            <h2 className="font-title text-title-md text-on-surface">Get started</h2>
+            <Link href="/register" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Create an account</Link>
+            <Link href="/login" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Sign in</Link>
+            <Link href="/contact" className="font-body text-body-md text-outline transition-colors hover:text-on-surface">Contact</Link>
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-gutter-md pt-gutter-lg text-center sm:flex-row sm:text-left">

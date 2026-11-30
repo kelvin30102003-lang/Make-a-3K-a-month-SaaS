@@ -1,13 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import Image from "next/image";
+import { useEffect, useMemo, useState } from "react";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
-import { stores, type Store } from "@/lib/storefronts";
+import { stores, type Store, type StoreCategory } from "@/lib/storefronts";
 
-const categories = ["All Websites", "E-commerce", "Business", "Portfolio", "Landing Pages", "Personal Websites"] as const;
-type Category = (typeof categories)[number];
+const categories: { value: StoreCategory | "all"; label: string }[] = [
+  { value: "all", label: "All websites" },
+  { value: "apparel", label: "Fashion" },
+  { value: "home", label: "Home & living" },
+  { value: "digital", label: "Digital" },
+];
+const categoryLabel: Record<StoreCategory, string> = { apparel: "Fashion", home: "Home & living", digital: "Digital goods" };
 
 const benefits = [
   { title: "A ready-made starting point", copy: "Start with an existing storefront design and product structure." },
@@ -18,19 +24,44 @@ const benefits = [
 
 function ProductImage({ store, className = "" }: { store: Store; className?: string }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={store.image} alt={store.alt} className={className} />
+    <Image src={store.image} alt={store.alt} width={1200} height={750} loading="lazy" decoding="async" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className={className} />
   );
 }
 
 export default function WebsitesPage() {
-  const [category, setCategory] = useState<Category>("All Websites");
+  const [category, setCategory] = useState<StoreCategory | "all">("all");
   const [preview, setPreview] = useState<Store | null>(null);
-  const visibleStores = useMemo(
-    () => category === "All Websites" || category === "E-commerce" ? stores : [],
-    [category],
-  );
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("featured");
+  const visibleStores = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    const matches = stores.filter((store) => {
+      const matchesCategory = category === "all" || store.category === category;
+      const matchesSearch = !query || `${store.name} ${store.niche} ${store.description} ${store.preview}`.toLowerCase().includes(query);
+      return matchesCategory && matchesSearch;
+    });
+    return matches.sort((a, b) => {
+      if (sort === "name") return a.name.localeCompare(b.name);
+      if (sort === "price-low") return Number.parseFloat(a.price.replace(/[^\d.]/g, "")) - Number.parseFloat(b.price.replace(/[^\d.]/g, ""));
+      if (sort === "price-high") return Number.parseFloat(b.price.replace(/[^\d.]/g, "")) - Number.parseFloat(a.price.replace(/[^\d.]/g, ""));
+      return stores.indexOf(a) - stores.indexOf(b);
+    });
+  }, [category, search, sort]);
   const featured = stores[0];
+
+  useEffect(() => {
+    if (!preview) return;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPreview(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [preview]);
 
   return (
     <div className="min-h-screen bg-surface font-body text-on-surface antialiased">
@@ -46,7 +77,7 @@ export default function WebsitesPage() {
                 <a href="#collection" className="inline-flex min-h-12 items-center justify-center rounded bg-primary-container px-gutter-lg font-label text-label-lg text-on-primary-container transition-colors hover:bg-inverse-primary">Explore websites <span className="ml-gutter-sm" aria-hidden="true">↓</span></a>
                 <Link href="/contact" className="inline-flex min-h-12 items-center justify-center rounded border border-outline-variant bg-surface-container-low px-gutter-lg font-label text-label-lg text-on-surface transition-colors hover:bg-surface-container-high">Request custom website</Link>
               </div>
-              <p className="mt-gutter-lg font-label text-label-sm text-outline">3 ready-made websites in the current collection</p>
+              <p className="mt-gutter-lg font-label text-label-sm text-outline">{stores.length} ready-made websites in the current collection</p>
             </div>
 
             <div className="relative mx-auto h-[350px] w-full max-w-[580px] sm:h-[440px]" aria-label="Website previews from the collection">
@@ -77,9 +108,23 @@ export default function WebsitesPage() {
               <h2 id="collection-title" className="font-headline text-headline-lg-mobile md:text-headline-lg">Websites with a head start.</h2>
               <p className="mt-gutter-xs font-body text-body-md text-on-surface-variant">Browse current products by category.</p>
             </div>
-            <div role="group" aria-label="Filter websites by category" className="flex flex-wrap gap-gutter-xs">
-              {categories.map((item) => <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)} className={`min-h-10 rounded-full border px-gutter-md py-gutter-xs font-label text-label-sm transition-colors ${category === item ? "border-primary-container bg-primary-container text-on-primary-container" : "border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"}`}>{item}</button>)}
+            <div className="grid gap-gutter-sm sm:grid-cols-[minmax(220px,1fr)_auto] sm:items-center">
+              <label className="flex min-h-11 min-w-0 items-center gap-gutter-sm rounded border border-outline-variant bg-surface-container-low px-gutter-md text-outline focus-within:border-primary/70 focus-within:text-primary">
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+                <span className="sr-only">Search websites</span>
+                <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by name, category, or feature" className="min-w-0 flex-1 bg-transparent font-label text-label-lg text-on-surface outline-none placeholder:text-outline" />
+              </label>
+              <label className="flex min-h-11 items-center gap-gutter-sm rounded border border-outline-variant bg-surface-container-low px-gutter-md font-label text-label-sm text-on-surface-variant">
+                <span>Sort</span>
+                <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort websites" className="min-w-32 bg-transparent py-2 text-on-surface outline-none">
+                  <option value="featured">Featured</option><option value="name">Name A–Z</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option>
+                </select>
+              </label>
             </div>
+            <div role="group" aria-label="Filter websites by category" className="mt-gutter-md flex flex-wrap gap-gutter-xs">
+              {categories.map((item) => <button key={item.value} type="button" aria-pressed={category === item.value} onClick={() => setCategory(item.value)} className={`min-h-10 rounded-full border px-gutter-md py-gutter-xs font-label text-label-sm transition-colors ${category === item.value ? "border-primary-container bg-primary-container text-on-primary-container" : "border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"}`}>{item.label}</button>)}
+            </div>
+            <p className="mt-gutter-md font-label text-label-sm text-outline" aria-live="polite">Showing {visibleStores.length} of {stores.length} websites</p>
           </div>
 
           {visibleStores.length > 0 ? <div className="grid items-stretch gap-gutter-lg md:grid-cols-2 xl:grid-cols-3">
@@ -93,7 +138,7 @@ export default function WebsitesPage() {
                   <div><h3 className="font-title text-title-lg">{store.name}</h3><p className="mt-1 font-label text-label-sm text-outline">{store.niche}</p></div>
                   <span className="shrink-0 font-title text-title-md text-primary">{store.price}</span>
                 </div>
-                <div className="mb-gutter-md"><span className="inline-flex rounded-full border border-outline-variant px-gutter-sm py-1 font-label text-label-sm text-on-surface-variant">E-commerce</span></div>
+                <div className="mb-gutter-md"><span className="inline-flex rounded-full border border-outline-variant px-gutter-sm py-1 font-label text-label-sm text-on-surface-variant">{categoryLabel[store.category]}</span></div>
                 <p className="mb-gutter-lg flex-1 font-body text-body-md leading-relaxed text-on-surface-variant">{store.description}</p>
                 <p className="mb-gutter-md border-t border-outline-variant pt-gutter-sm font-label text-label-sm text-outline">Technology details available on request</p>
                 <div className="flex items-center gap-gutter-md border-t border-outline-variant pt-gutter-md">
@@ -103,9 +148,9 @@ export default function WebsitesPage() {
               </div>
             </article>)}
           </div> : <div className="rounded-md border border-dashed border-outline-variant bg-surface-container-low px-gutter-lg py-section text-center">
-            <p className="font-title text-title-lg">More categories are on the way.</p>
-            <p className="mt-gutter-xs font-body text-body-md text-on-surface-variant">There are no {category.toLowerCase()} in the current collection.</p>
-            <button type="button" onClick={() => setCategory("All Websites")} className="mt-gutter-lg font-label text-label-lg text-primary hover:text-on-surface">See all websites</button>
+            <p className="font-title text-title-lg">No websites match those filters.</p>
+            <p className="mt-gutter-xs font-body text-body-md text-on-surface-variant">Try a different search or show the full collection.</p>
+            <button type="button" onClick={() => { setCategory("all"); setSearch(""); }} className="mt-gutter-lg font-label text-label-lg text-primary hover:text-on-surface">Clear filters</button>
           </div>}
         </section>
 
@@ -148,7 +193,14 @@ export default function WebsitesPage() {
       <SiteFooter isLanding={false} />
 
       {preview && <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0b0a10]/90 p-gutter-md backdrop-blur-sm" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setPreview(null); }}>
-        <section role="dialog" aria-modal="true" aria-labelledby="preview-title" className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-md border border-outline-variant bg-surface-container shadow-2xl">
+        <section role="dialog" aria-modal="true" aria-labelledby="preview-title" onKeyDown={(event) => {
+          if (event.key !== "Tab") return;
+          const focusable = event.currentTarget.querySelectorAll<HTMLElement>('a[href],button:not([disabled])');
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+        }} className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-md border border-outline-variant bg-surface-container shadow-2xl">
           <div className="flex items-center justify-between gap-gutter-md border-b border-outline-variant px-gutter-lg py-gutter-md"><div><p className="font-label text-label-sm uppercase tracking-[0.14em] text-primary">Visual preview</p><h2 id="preview-title" className="font-title text-title-lg">{preview.name}</h2></div><button type="button" autoFocus onClick={() => setPreview(null)} aria-label="Close website preview" className="inline-flex size-10 items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container-high">×</button></div>
           <div className="bg-surface-container-lowest"><ProductImage store={preview} className="max-h-[65vh] w-full object-contain" /></div>
           <div className="flex flex-col justify-between gap-gutter-md p-gutter-lg sm:flex-row sm:items-center"><p className="max-w-xl font-body text-body-md text-on-surface-variant">{preview.preview}</p><Link href={`/websites/${preview.slug}`} onClick={() => setPreview(null)} className="inline-flex min-h-11 shrink-0 items-center justify-center rounded bg-primary-container px-gutter-lg font-label text-label-lg text-on-primary-container hover:bg-inverse-primary">View details · {preview.price}</Link></div>

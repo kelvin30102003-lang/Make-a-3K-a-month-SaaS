@@ -35,7 +35,7 @@ async function PaymentsPageContent() {
   return (
     <div className="dashboard-stack">
       <PageIntro title="Payments" description="Payment records and verification status for your orders." />
-      <div className="dashboard-info-note"><strong>Payment proof upload isn't available yet.</strong><span>The database has a proof URL field, but this project does not define a secure Storage bucket or upload policies. Contact support to submit proof while that backend is set up.</span><Link href="/dashboard/support">Contact support</Link></div>
+      <div className="dashboard-info-note"><strong>Payment proof upload is not available yet.</strong><span>The database has a proof URL field, but this project does not define a secure Storage bucket or upload policies. Contact support to submit proof while that backend is set up.</span><Link href="/dashboard/support">Contact support</Link></div>
       {error && <DataError />}
       {ordersResult.error && <DataError message="Order references couldn't be loaded." />}
       {!error && (payments?.length ?? 0) === 0 ? (

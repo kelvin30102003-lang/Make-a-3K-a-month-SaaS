@@ -1,6 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { stores } from "@/lib/storefronts";
+
+const startingPrice = Math.min(...stores.map((store) => Number.parseFloat(store.price.replace(/[^\d.]/g, ""))));
 
 const builders = [
   {
@@ -89,31 +93,36 @@ export default function HomePage() {
       <main id="top" className="flex-1">
         <section className="relative overflow-hidden border-b border-outline-variant">
           <div className="mx-auto max-w-7xl px-gutter-md pb-gutter-xl pt-gutter-lg md:px-page-margin">
-            <div className="relative overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+            <div className="relative isolate overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
               {/* Reference hero artwork from test.html. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="https://lh3.googleusercontent.com/aida/ALJJyrCgUoxbHkKWsZofY5AN-mOAnpSStkAV2sNN_OssaFYrkRLdSdHQe65MHp6rToCzRGWyT1zQeotLu8VqGpHgreIUDdZY82xvKsYZcpIq2Hzb-EnPj-PpuoigIj233cOnwvMnX1v-GIqjse7lJsuHjyAfe50ZL0roi-4hsNm00kJyxeB4mdd45ICWqfClKVQxdznJlHwLgrW5UXPjBK0sl_OetG9QUnHaeWJ7HDK1MHRBZBZZP8jNuDiUiKU"
                 alt=""
                 aria-hidden="true"
+                fill
+                fetchPriority="high"
+                decoding="async"
+                sizes="100vw"
                 className="absolute inset-0 size-full object-cover"
               />
-              <div className="absolute inset-0 bg-surface-dim/55" aria-hidden="true" />
-              <div className="relative z-10 flex flex-col items-center px-gutter-lg pb-gutter-xl pt-section text-center sm:pb-section sm:pt-section-lg">
-                <h1 className="mb-gutter-md max-w-3xl font-headline text-display-lg-mobile text-balance text-on-surface md:text-display-lg">
-                  Launch stores as fast as you dream them up
+              <div className="absolute inset-0 bg-gradient-to-b from-[#14121b]/55 via-[#14121b]/78 to-[#14121b]/95" aria-hidden="true" />
+              <div className="relative z-10 flex min-h-[440px] flex-col items-center justify-center px-gutter-lg py-section text-center sm:min-h-[520px] md:px-section">
+                <p className="mb-gutter-lg inline-flex items-center gap-gutter-sm rounded-full border border-white/15 bg-[#14121b]/55 px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant backdrop-blur-sm"><span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />Websites built for your next move</p>
+                <h1 className="mb-gutter-md max-w-4xl font-headline text-display-lg-mobile text-balance text-on-surface md:text-display-lg">
+                  Launch your next storefront with confidence.
                 </h1>
-                <p className="mb-gutter-xl max-w-2xl font-body text-body-lg text-pretty text-on-surface-variant">
-                  Build custom storefronts, buy ready-to-launch e-commerce sites, and get 24/7 maintenance and instant deploy in one loop.
+                <p className="mb-gutter-xl max-w-2xl font-body text-body-lg leading-relaxed text-pretty text-on-surface-variant">
+                  Browse ready-made storefronts or work with our team to create a website that fits your business.
                 </p>
-                <div className="mb-section flex flex-wrap items-center justify-center gap-gutter-md">
-                  <Link href="/register" className="inline-flex min-h-12 items-center justify-center gap-gutter-sm rounded border border-primary-container bg-primary-container px-gutter-lg py-gutter-sm font-label text-label-lg text-on-primary-container transition-colors hover:bg-inverse-primary">
-                    Deploy <Icon>arrow_forward</Icon>
+                <div className="flex flex-wrap items-center justify-center gap-gutter-sm">
+                  <Link href="/websites" className="inline-flex min-h-12 items-center justify-center gap-gutter-sm rounded border border-primary-container bg-primary-container px-gutter-xl py-gutter-sm font-label text-label-lg font-semibold text-on-primary-container transition-colors hover:bg-inverse-primary">
+                    Browse websites <Icon>arrow_forward</Icon>
                   </Link>
-                  <Link href="/websites" className="inline-flex min-h-12 items-center justify-center gap-gutter-sm rounded border border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-sm font-label text-label-lg text-on-surface transition-colors hover:bg-surface-container-high">
-                    Browse stores
+                  <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-gutter-sm rounded border border-white/20 bg-[#14121b]/50 px-gutter-lg py-gutter-sm font-label text-label-lg text-on-surface transition-colors hover:bg-surface-container-high">
+                    Build a custom website
                   </Link>
                 </div>
+                <p className="mt-gutter-lg font-label text-label-sm text-on-surface-variant">{stores.length} ready-made websites · Starting at ${startingPrice}</p>
               </div>
             </div>
           </div>

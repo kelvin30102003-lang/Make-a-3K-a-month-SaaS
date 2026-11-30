@@ -53,7 +53,7 @@ async function WebsitesPageContent() {
             return (
               <article className="dashboard-website-card" key={website.id}>
                 <div className="dashboard-website-visual">
-                  {thumbnail ? <img src={thumbnail} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span aria-hidden="true">{website.website_name.slice(0, 1).toUpperCase()}</span>}
+                  {thumbnail ? <img src={thumbnail} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /> : <span aria-hidden="true">{website.website_name.slice(0, 1).toUpperCase()}</span>}
                   <StatusLabel status={website.status} />
                 </div>
                 <div className="dashboard-website-details">

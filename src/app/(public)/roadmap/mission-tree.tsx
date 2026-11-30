@@ -1,108 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getPublicCompanyContent } from "@/app/(public)/company-content-actions";
 
-type Milestone = {
-  title: string;
-};
-
-type Phase = {
+export type Phase = {
   number: string;
   year: string;
   title: string;
   status: string;
   current?: boolean;
   side: "left" | "right";
-  milestones: Milestone[];
+  milestones: string[];
 };
-
-const phases: Phase[] = [
-  {
-    number: "01",
-    year: "2026",
-    title: "Digital Foundation",
-    status: "Current foundation stage",
-    current: true,
-    side: "left",
-    milestones: [
-      { title: "Website Marketplace" },
-      { title: "Customer Dashboard" },
-      { title: "E-Commerce Solutions" },
-      { title: "Client Management System" },
-      { title: "Recurring Revenue" },
-    ],
-  },
-  {
-    number: "02",
-    year: "2027",
-    title: "Visual Builder Ecosystem",
-    status: "Planned vision",
-    side: "right",
-    milestones: [
-      { title: "Drag & Drop Editor" },
-      { title: "Template Engine" },
-      { title: "AI Website Generation" },
-      { title: "Component Library" },
-      { title: "Website Customization" },
-    ],
-  },
-  {
-    number: "03",
-    year: "2028",
-    title: "Cloud Deployment Platform",
-    status: "Planned vision",
-    side: "left",
-    milestones: [
-      { title: "Automated Deployment" },
-      { title: "Domain Management" },
-      { title: "SSL Automation" },
-      { title: "Build & Runtime Logs" },
-      { title: "Hosting Management" },
-    ],
-  },
-  {
-    number: "04",
-    year: "2029–2030",
-    title: "Private Infrastructure",
-    status: "Planned vision",
-    side: "right",
-    milestones: [
-      { title: "Dedicated Server Infrastructure" },
-      { title: "Container Orchestration" },
-      { title: "Private Cloud Network" },
-      { title: "Managed Database" },
-      { title: "Storage Infrastructure" },
-    ],
-  },
-  {
-    number: "05",
-    year: "2031–2033",
-    title: "Developer Cloud Platform",
-    status: "Planned vision",
-    side: "left",
-    milestones: [
-      { title: "NexGen Compute" },
-      { title: "NexGen Database" },
-      { title: "NexGen Storage" },
-      { title: "NexGen Deploy" },
-      { title: "Developer API & CLI" },
-    ],
-  },
-  {
-    number: "06",
-    year: "2033+",
-    title: "Global Data Center Network",
-    status: "Planned vision",
-    side: "right",
-    milestones: [
-      { title: "Own Data Center" },
-      { title: "Enterprise Infrastructure" },
-      { title: "High Availability Network" },
-      { title: "Disaster Recovery" },
-      { title: "Global Cloud Expansion" },
-    ],
-  },
-];
 
 function RoadmapSpine() {
   return (
@@ -132,16 +41,27 @@ function RoadmapSpine() {
 }
 
 export default function MissionTree() {
-  const [expandedPhase, setExpandedPhase] = useState("01");
+  const [phases, setPhases] = useState<Phase[] | null>(null);
+  const [expandedPhase, setExpandedPhase] = useState("");
   const [selectedMilestone, setSelectedMilestone] = useState<string | null>(null);
-  const [revealed, setRevealed] = useState<Set<string>>(() => new Set(["01"]));
+  const [revealed, setRevealed] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
+    let active = true;
+    getPublicCompanyContent("roadmap").then((data) => {
+      if (!active) return;
+      const loaded = Array.isArray(data) ? data as unknown as Phase[] : [];
+      setPhases(loaded);
+      setExpandedPhase(loaded[0]?.number || "");
+      setRevealed(new Set(loaded[0]?.number ? [loaded[0].number] : []));
+    }).catch(() => { if (active) setPhases([]); });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!phases?.length) return;
     const elements = document.querySelectorAll<HTMLElement>("[data-mission-phase]");
-    if (!("IntersectionObserver" in window)) {
-      setRevealed(new Set(phases.map((phase) => phase.number)));
-      return;
-    }
+    if (!("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -161,10 +81,13 @@ export default function MissionTree() {
     );
 
     elements.forEach((element) => {
-      if (element.dataset.phaseNumber !== "01") observer.observe(element);
+      if (element.dataset.phaseNumber !== phases[0]?.number) observer.observe(element);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [phases]);
+
+  if (phases === null) return <RoadmapSkeleton />;
+  if (!phases.length) return <p className="mission-empty-state" role="status">The roadmap is being prepared. Please check back soon.</p>;
 
   return (
     <div className="mission-tree-shell">
@@ -205,12 +128,12 @@ export default function MissionTree() {
                       const detailId = `milestone-detail-${milestoneId}`;
                       const selected = selectedMilestone === milestoneId;
                       const description = phase.current
-                        ? `${milestone.title} is part of the 2026 digital foundation stage.`
-                        : `${milestone.title} is a planned milestone for the ${phase.year} vision.`;
+                        ? `${milestone} is part of the ${phase.year} digital foundation stage.`
+                        : `${milestone} is a planned milestone for the ${phase.year} vision.`;
 
                       return (
                         <li
-                          key={milestone.title}
+                          key={milestone}
                           className="mission-branch"
                         >
                           <button
@@ -222,7 +145,7 @@ export default function MissionTree() {
                             className={`mission-milestone ${selected ? "is-selected" : ""}`}
                           >
                             <span className="mission-milestone-dot" aria-hidden="true" />
-                            <span>{milestone.title}</span>
+                            <span>{milestone}</span>
                           </button>
                           <div id={detailId} className="mission-milestone-detail" hidden={!selected}>
                             {description}
@@ -257,4 +180,8 @@ export default function MissionTree() {
       </ol>
     </div>
   );
+}
+
+function RoadmapSkeleton() {
+  return <ol className="mission-tree-skeleton" aria-label="Loading roadmap stages" aria-busy="true">{[0, 1, 2, 3, 4, 5].map((item) => <li key={item} aria-hidden="true"><span /><div><i /><b /><em /><em /><em /></div></li>)}</ol>;
 }

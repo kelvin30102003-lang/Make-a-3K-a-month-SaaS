@@ -1,1 +1,5 @@
-export default function Page() { return <main className="mx-auto max-w-5xl p-8"><h1 className="text-3xl font-semibold">Support</h1></main>; }
+import { redirect } from "next/navigation";
+
+export default function SupportPage() {
+  redirect("/admin/support-tickets");
+}

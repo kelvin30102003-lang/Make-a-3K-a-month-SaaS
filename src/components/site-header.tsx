@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-
-import { createClient } from "@/utils/supabase/client";
+import { useSiteSession } from "@/components/site-session";
 
 type SiteHeaderProps = {
   isLanding?: boolean;
@@ -41,26 +39,8 @@ function CompanyDropdown({ mobile = false }: { mobile?: boolean }) {
 }
 
 export default function SiteHeader({ isLanding = false }: SiteHeaderProps) {
-  const sectionHref = (section: string) => isLanding ? `#${section}` : `/#${section}`;
   const logoHref = isLanding ? "#top" : "/#top";
-  const [signedIn, setSignedIn] = useState(false);
-
-  useEffect(() => {
-    const supabase = createClient();
-    let mounted = true;
-
-    supabase.auth.getSession().then(({ data }) => {
-      if (mounted) setSignedIn(Boolean(data.session));
-    });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSignedIn(Boolean(session));
-    });
-
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
-  }, []);
+  const signedIn = useSiteSession();
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-outline-variant bg-surface/80 backdrop-blur-md">

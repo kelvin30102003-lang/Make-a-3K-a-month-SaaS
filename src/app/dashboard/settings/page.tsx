@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import DashboardLoading from "@/app/dashboard/loading";
+import { ProfileLoading } from "@/app/dashboard/loading";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 
@@ -9,7 +9,7 @@ import { createClient } from "@/utils/supabase/server";
 
 export default function SettingsPage() {
   return (
-    <Suspense fallback={<DashboardLoading />}>
+    <Suspense fallback={<ProfileLoading />}>
       <SettingsPageContent />
     </Suspense>
   );

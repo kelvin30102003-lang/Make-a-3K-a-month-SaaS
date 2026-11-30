@@ -29,7 +29,7 @@ async function OrdersPageContent() {
 
   const orderIds = (orders ?? []).map((order) => order.id);
   const itemsResult = orderIds.length
-    ? await supabase.from("order_items").select("id,order_id,product_id,product_name,quantity,unit_price,total_price,created_at").in("order_id", orderIds)
+    ? await supabase.from("order_items").select("id,order_id,product_id,product_name,quantity,unit_price,total_price,seller_id,platform_fee_rate,platform_fee,seller_earning,created_at").in("order_id", orderIds)
     : { data: [], error: null };
 
   return (
