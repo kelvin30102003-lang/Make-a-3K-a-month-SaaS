@@ -164,7 +164,7 @@ export default function DashboardShell({
               <div className="dashboard-profile-dropdown">
                 <span className="dashboard-dropdown-email">{email}</span>
                 <Link href="/dashboard/settings">Account settings</Link>
-                <form action="/auth/signout" method="post"><button type="submit">Sign out</button></form>
+                <form action="/signout" method="post"><button type="submit">Sign out</button></form>
               </div>
             </details>
           </div>
