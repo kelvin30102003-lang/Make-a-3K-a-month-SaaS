@@ -2,9 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
-import { stores } from "@/lib/storefronts";
-
-const startingPrice = Math.min(...stores.map((store) => Number.parseFloat(store.price.replace(/[^\d.]/g, ""))));
 
 const builders = [
   {
@@ -122,7 +119,6 @@ export default function HomePage() {
                     Build a custom website
                   </Link>
                 </div>
-                <p className="mt-gutter-lg font-label text-label-sm text-on-surface-variant">{stores.length} ready-made websites · Starting at ${startingPrice}</p>
               </div>
             </div>
           </div>
